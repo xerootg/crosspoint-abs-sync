@@ -421,7 +421,7 @@
         throw new Error('Unexpected relay error for ' + url);
       }
 
-      const tempPath = pluginDir + '/.tmp-' + (tempTag || 'resp') + '-' + Date.now() + '.json';
+      const tempPath = pluginDir + '/tmp-' + (tempTag || 'resp') + '-' + Date.now() + '.json';
       try {
         await api.fetchToSd(url, tempPath, reqHeaders, reqMethod === 'GET' && !reqBody ? undefined : { method: reqMethod, body: reqBody });
         const dl = await doFetch('/download?path=' + encodeURIComponent(tempPath));

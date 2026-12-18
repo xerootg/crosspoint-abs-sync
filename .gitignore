@@ -4,4 +4,4 @@ node_modules/
 abs-sync.crosspoint-plugin/config.json
 abs-sync.crosspoint-plugin/token.json
 abs-sync.crosspoint-plugin/sync-state.json
-abs-sync.crosspoint-plugin/.tmp-*.json
+abs-sync.crosspoint-plugin/tmp-*.json

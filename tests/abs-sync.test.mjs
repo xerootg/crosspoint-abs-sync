@@ -113,6 +113,9 @@ function createMockCrossPointHost({ relayCapBytes = 32 * 1024 } = {}) {
     if (pathname === '/download') {
       const target = normPath(parsed.searchParams.get('path') || '');
       const buf = files.get(target);
+      if (path.basename(target).startsWith('.')) {
+        return new Response('Cannot access system files', { status: 403 });
+      }
       if (!buf) {
         return new Response('Not found', { status: 404 });
       }
@@ -613,8 +616,8 @@ test('large /login response over 32 KB relay cap falls back to fetchToSd and cle
     assert.equal(res.ok, true);
     assert.equal(res.downloaded, 1);
     assert.ok(host.api.fetchToSdCalls >= 2, 'expected fetchToSd for both oversized /login and book download');
-    // Verify no leftover .tmp-*.json files remain
-    const leftovers = [...host.files.keys()].filter((k) => k.includes('.tmp-'));
+    // Verify no leftover tmp-*.json files remain
+    const leftovers = [...host.files.keys()].filter((k) => k.includes('/tmp-'));
     assert.deepEqual(leftovers, []);
   } finally {
     await server.close();
